@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <form action="" class="border max-w-md mx-auto p-5 mt-5">
+        <label for="">Name</label>
+        <input type="text" class="border w-full name">
+        <label for="">Email</label>
+        <input type="text" class="border w-full email">
+        <label for="">Branch</label>
+        <input type="text" class="border w-full branch">
+        <button type="submit" class="border py-2 px-4 bg-blue-500  mt-5 w-full btn"> submit</button>
+    </form>
+    <div class="container"></div>
+    <script>
+        //const s_name=document.querySelector(".name").value 
+        //const s_email=document.querySelector(".email").value 
+        //const s_branch=document.querySelector(".branch").value 
+        const s_btn= document.querySelector(".btn")
+        const array=[]
+        //console.log(s_name);
+        const div_container=document.querySelector(".container")
+        s_btn.addEventListener("click",(e)=>{
+            e.preventDefault()
+            const s_name=document.querySelector(".name").value 
+            const s_email=document.querySelector(".email").value 
+            const s_branch=document.querySelector(".branch").value 
+            console.log(s_name);
+
+            const obj={
+                name:s_name,
+                email:s_email,
+                branch:s_branch,
+            }
+
+            array.push(obj)
+            console.log(array);
+            box();
+        })
+           
+        function box(){
+        array.forEach((itm)=>{
+                const card=document.createElement("div")
+                card.className="border border-red-500"
+                const div = document.createElement("h3")
+                div.textContent=`Student Name:${itm.name}`
+                card.appendChild(div)
+                div_container.appendChild(card)
+            })
+        }
+
+    </script>
+</body>
+</html>
